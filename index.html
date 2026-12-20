@@ -1,1867 +1,227 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Student Connect | Global Services & Business Directory</title>
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #222;
-        }
-
-        header {
-            background: #123c69;
-            color: white;
-            text-align: center;
-            padding: 50px 20px;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 40px;
-        }
-
-        header p {
-            font-size: 18px;
-            line-height: 1.6;
-            max-width: 700px;
-            margin: 15px auto;
-        }
-
-        .hero-button {
-            display: inline-block;
-            background: white;
-            color: #123c69;
-            text-decoration: none;
-            padding: 13px 22px;
-            border-radius: 8px;
-            margin-top: 15px;
-            font-weight: bold;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: auto;
-            padding: 25px 15px;
-        }
-
-        .section-title {
-            text-align: center;
-            margin: 40px 0 20px;
-            color: #123c69;
-        }
-
-        .intro {
-            text-align: center;
-            max-width: 750px;
-            margin: 0 auto 30px;
-            line-height: 1.7;
-        }
-
-        .card {
-            background: white;
-            padding: 24px;
-            margin: 18px 0;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-        }
-
-        .card h3 {
-            margin-top: 0;
-            color: #123c69;
-        }
-
-        .price {
-            font-size: 23px;
-            font-weight: bold;
-            color: #16803a;
-        }
-
-        .featured {
-            border: 2px solid #d89216;
-        }
-
-        .button {
-            display: inline-block;
-            background: #16803a;
-            color: white;
-            text-decoration: none;
-            padding: 12px 18px;
-            border-radius: 7px;
-            margin-top: 8px;
-            font-weight: bold;
-            border: none;
-            cursor: pointer;
-        }
-
-        .blue-button {
-            background: #123c69;
-        }
-
-        .gold-button {
-            background: #d89216;
-        }
-
-        .service-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-        }
-
-        .service-box {
-            background: white;
-            padding: 22px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-        }
-
-        .service-box h3 {
-            color: #123c69;
-            margin-top: 0;
-        }
-
-        input,
-        textarea,
-        select {
-            width: 100%;
-            padding: 13px;
-            margin-top: 6px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            border-radius: 7px;
-            font-size: 15px;
-            background: white;
-        }
-
-        textarea {
-            resize: vertical;
-        }
-
-        label {
-            font-weight: bold;
-        }
-
-        form button {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 7px;
-            background: #16803a;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .small-text {
-            color: #666;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .world {
-            text-align: center;
-            background: #eaf2fa;
-            padding: 25px;
-            border-radius: 12px;
-            margin-top: 25px;
-        }
-
-
-        /* DIRECTORY */
-
-        .directory-box {
-            background: white;
-            padding: 24px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-            margin-bottom: 25px;
-        }
-
-        .directory-box h3 {
-            margin-top: 0;
-            color: #123c69;
-        }
-
-        .directory-button {
-            width: 100%;
-            background: #123c69;
-            color: white;
-            padding: 14px;
-            border: none;
-            border-radius: 7px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .directory-info {
-            text-align: center;
-            color: #666;
-            line-height: 1.6;
-            padding: 20px;
-        }
-
-        .listing-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-        }
-
-        .business-card {
-            background: white;
-            padding: 22px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-            border-left: 5px solid #16803a;
-        }
-
-        .business-card.featured-business {
-            border-left-color: #d89216;
-        }
-
-        .business-card h3 {
-            color: #123c69;
-            margin: 0 0 8px;
-        }
-
-        .business-category {
-            color: #16803a;
-            font-weight: bold;
-            font-size: 14px;
-            margin-bottom: 10px;
-        }
-
-        .business-location {
-            color: #555;
-            line-height: 1.5;
-        }
-
-        .business-description {
-            line-height: 1.6;
-        }
-
-        .featured-label {
-            display: inline-block;
-            background: #d89216;
-            color: white;
-            padding: 5px 9px;
-            border-radius: 5px;
-            font-size: 12px;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .business-card a {
-            color: #123c69;
-            font-weight: bold;
-            text-decoration: none;
-        }
-
-
-        /* CATEGORY GRID */
-
-        .category-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-
-        .category-button {
-            background: white;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 15px;
-            color: #123c69;
-            font-weight: bold;
-            text-align: left;
-            cursor: pointer;
-        }
-
-        .category-button:hover {
-            background: #eaf2fa;
-        }
-
-
-        /* HOW IT WORKS */
-
-        .step-number {
-            color: #16803a;
-            font-size: 22px;
-            font-weight: bold;
-        }
-
-
-        footer {
-            background: #123c69;
-            color: white;
-            text-align: center;
-            padding: 30px 20px;
-            margin-top: 40px;
-        }
-
-
-        @media (max-width: 700px) {
-
-            header h1 {
-                font-size: 30px;
-            }
-
-            header p {
-                font-size: 16px;
-            }
-
-            .service-grid,
-            .listing-grid,
-            .category-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .card,
-            .service-box,
-            .business-card {
-                padding: 19px;
-            }
-
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a30">
+<title>TLIC | Teens Life Interface Club</title>
+<style>
+:root{--navy:#101a30;--navy2:#182743;--gold:#d8b45f;--cream:#f7f4ec;--ink:#202638;--muted:#687184}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+header{background:linear-gradient(135deg,#0c1426,#1b3154);color:#fff;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:1.5px}.brand span{color:var(--gold)}nav a{color:#fff;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{background:linear-gradient(135deg,rgba(9,17,33,.96),rgba(25,45,77,.91));color:#fff;text-align:center;padding:76px 20px 84px}
+.logo{width:76px;height:76px;border:2px solid var(--gold);border-radius:22px;display:grid;place-items:center;margin:0 auto 20px;color:var(--gold);font-weight:900;font-size:24px}
+.hero h1{font-size:clamp(34px,7vw,64px);line-height:1.1;margin:10px 0;color:var(--gold);letter-spacing:2px}
+.hero p{max-width:700px;margin:12px auto 26px;color:#e5eaf3}
+.btn{display:inline-block;background:var(--gold);color:#111a2b;text-decoration:none;border:0;border-radius:8px;padding:14px 24px;font-weight:800;letter-spacing:.4px;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}.intro{max-width:950px;margin:36px auto;padding:0 20px;text-align:center}
+.intro h2,.conference h2{color:var(--navy)}.conference{max-width:1000px;margin:36px auto;padding:0 18px 60px}
+.conf-head{background:var(--navy);color:#fff;border-radius:16px;padding:30px 22px;text-align:center;margin-bottom:22px}
+.conf-head .theme{font-size:clamp(34px,8vw,58px);font-weight:900;color:var(--gold);letter-spacing:3px;margin:0}
+.conf-head p{margin:5px 0}.session{background:#fff;border:1px solid #e5e1d7;border-radius:12px;margin:14px 0;overflow:hidden;box-shadow:0 4px 18px rgba(16,26,48,.05)}
+.session summary{cursor:pointer;list-style:none;padding:18px 20px;background:#fff;color:var(--navy);font-size:18px;font-weight:800;display:flex;justify-content:space-between;gap:12px}
+.session summary::-webkit-details-marker{display:none}.session summary:after{content:"＋";color:#9b762d}.session[open] summary:after{content:"−"}
+.session-body{padding:4px 22px 24px}.session h3{color:#9a742d;margin:22px 0 6px}.session h4{color:var(--navy);margin:17px 0 5px}.speaker{font-weight:700;color:#8a682b}.scripture{background:#f7f4ec;border-left:4px solid var(--gold);padding:12px 15px;margin:12px 0;font-style:italic}
+ul{padding-left:22px}.note{white-space:pre-line}.footer{background:var(--navy);color:#dce3ef;text-align:center;padding:28px 18px}.small{font-size:13px;color:var(--muted)}
+@media(max-width:600px){nav{width:100%}nav a{margin:0 12px 0 0}.hero{padding:55px 17px}.session summary{font-size:16px}.session-body{padding:4px 16px 20px}}
+@media print{header,nav,.hero .btn{display:none}.hero{padding:20px;background:#fff;color:#111}.hero h1{color:#111}.session{break-inside:avoid;box-shadow:none}.session:not([open]) .session-body{display:block}}
+</style>
 </head>
-
-
 <body>
-
-
 <header>
-
-    <h1>🌍 Student Connect</h1>
-
-    <p>
-        Connecting people, students, businesses, companies,
-        organizations and service providers in one global platform.
-    </p>
-
-    <a href="#directory" class="hero-button">
-        Find a Business or Service
-    </a>
-
+  <div class="brand">TLIC <span>•</span> TEENS LIFE INTERFACE CLUB</div>
+  <nav><a href="#about">About</a><a href="#conference">Conference</a></nav>
 </header>
 
+<section class="hero">
+  <div class="logo">TLIC</div>
+  <p>TEENS LIFE INTERFACE CLUB</p>
+  <h1>FAITH. KNOWLEDGE. PURPOSE.</h1>
+  <p>Raising a generation empowered by God's Word, equipped with knowledge and prepared to make meaningful impact.</p>
+  <a class="btn" href="#conference">TLIC CONFERENCE 2026</a>
+</section>
 
+<section class="intro" id="about">
+  <h2>Welcome to TLIC</h2>
+  <p>Teens Life Interface Club is a place where God uses men and women of God to impact meaningful words, biblical wisdom and practical knowledge into the lives of teenagers and youths.</p>
+  <p class="small">A community for spiritual growth, purpose, discipline, godly relationships and positive impact.</p>
+</section>
 
-<div class="container">
+<main class="conference" id="conference">
+  <div class="conf-head">
+    <p>TEENS LIFE INTERFACE CLUB PRESENTS</p>
+    <h2 class="theme">UNLIMITED</h2>
+    <p><strong>TLIC CONFERENCE 2026</strong></p>
+    <p>Faith • Identity • Power • Purpose</p>
+  </div>
 
-
-    <!-- ABOUT -->
-
-    <h2 class="section-title">
-        🤝 Welcome to Student Connect
-    </h2>
-
-    <p class="intro">
-        Student Connect is a global platform designed to connect
-        people with businesses, companies, organizations,
-        professionals and service providers.
-        Search the directory to find genuine businesses and
-        services by category or location.
-    </p>
-
-
-    <div class="world">
-
-        <h3>🌎 A Platform Without Borders</h3>
-
-        <p>
-            Businesses, professionals, organizations and service
-            providers can join Student Connect from Nigeria and
-            other countries around the world.
-        </p>
-
+  <details class="session" open>
+    <summary>Welcome Charge — Opening Session</summary>
+    <div class="session-body">
+      <p class="speaker">MR ZACH — TLIC LEADER AND FOUNDER</p>
+      <h3>Opening Charge</h3>
+      <div class="scripture"><strong>Text: Ephesians 3:20 (KJV)</strong><br>Now unto him that is able to do exceeding abundantly above all that we ask or think, according to the power that worketh in us.</div>
+      <p>Now unto him that is able to do exceeding abundantly above all we ask or think, according to the power that worketh in us.</p>
+      <p>If you die out of ignorance, there's no excuse, because there's no excuse for ignorance.</p>
     </div>
+  </details>
 
-
-
-    <!-- DIRECTORY -->
-
-    <h2 class="section-title" id="directory">
-        🔎 Business & Services Directory
-    </h2>
-
-    <p class="intro">
-        Search for a business, professional, organization
-        or service by name, category, country or location.
-    </p>
-
-
-    <div class="directory-box">
-
-        <h3>
-            🔍 Search Student Connect
-        </h3>
-
-
-        <label>
-            Business or Service Name
-        </label>
-
-        <input
-            type="text"
-            id="searchName"
-            placeholder="Example: computer repair, restaurant..."
-        >
-
-
-        <label>
-            Category
-        </label>
-
-        <select id="searchCategory">
-
-            <option value="">
-                All Categories
-            </option>
-
-            <option value="Education & Tutoring">
-                Education & Tutoring
-            </option>
-
-            <option value="Technology & Computer">
-                Technology & Computer
-            </option>
-
-            <option value="Phone Services">
-                Phone Services
-            </option>
-
-            <option value="Food & Restaurants">
-                Food & Restaurants
-            </option>
-
-            <option value="Health & Medical">
-                Health & Medical
-            </option>
-
-            <option value="Beauty & Personal Care">
-                Beauty & Personal Care
-            </option>
-
-            <option value="Property & Accommodation">
-                Property & Accommodation
-            </option>
-
-            <option value="Automotive">
-                Automotive
-            </option>
-
-            <option value="Shopping & Retail">
-                Shopping & Retail
-            </option>
-
-            <option value="Construction">
-                Construction
-            </option>
-
-            <option value="Professional Services">
-                Professional Services
-            </option>
-
-            <option value="Transport & Logistics">
-                Transport & Logistics
-            </option>
-
-            <option value="Travel & Tourism">
-                Travel & Tourism
-            </option>
-
-            <option value="Agriculture">
-                Agriculture
-            </option>
-
-            <option value="Entertainment">
-                Entertainment
-            </option>
-
-            <option value="Organizations & Nonprofits">
-                Organizations & Nonprofits
-            </option>
-
-            <option value="Finance & Insurance">
-                Finance & Insurance
-            </option>
-
-            <option value="Marketing & Media">
-                Marketing & Media
-            </option>
-
-            <option value="Security & Safety">
-                Security & Safety
-            </option>
-
-            <option value="Wholesale & Suppliers">
-                Wholesale & Suppliers
-            </option>
-
-            <option value="Online Services">
-                Online Services
-            </option>
-
-            <option value="Other">
-                Other
-            </option>
-
-        </select>
-
-
-        <label>
-            Country
-        </label>
-
-        <input
-            type="text"
-            id="searchCountry"
-            placeholder="Example: Nigeria"
-        >
-
-
-        <label>
-            State / Region / City
-        </label>
-
-        <input
-            type="text"
-            id="searchLocation"
-            placeholder="Example: Abuja, Lagos, Accra..."
-        >
-
-
-        <button
-            type="button"
-            class="directory-button"
-            onclick="searchDirectory()">
-
-            Search Directory
-
-        </button>
-
+  <details class="session">
+    <summary>Session One — Being Unlimited</summary>
+    <div class="session-body">
+      <h3>Opening Prayer</h3><p class="speaker">TREASURE</p>
+      <h3>Charge</h3><p class="speaker">VICTOR IFEANYI</p>
+      <p>The presence of God is a foundation on which you must stand, not a decoration. If you want to become great, it is through the presence of God.</p>
+      <p>A young person who discovers God early has discovered a treasure greater than what the world can offer.</p>
+      <h3>Part One — The Joy of Following God</h3><p class="speaker">MR TOBA (TLIC FOUNDER)</p>
+      <p>The joy that comes with following God can never be replaced with anything.</p>
+      <div class="scripture"><strong>Text: Lamentations 3:25–28 (KJV)</strong><br>25 The LORD is good unto them that wait for him, to the soul that seeketh him.<br>26 It is good that a man should both hope and quietly wait for the salvation of the LORD.<br>27 It is good for a man that he bear the yoke in his youth.<br>28 He sitteth alone and keepeth silence, because he hath borne it upon him.</div>
+      <h4>1. Build Conviction</h4>
+      <p>This yoke is not about family crisis and problems. It simply means you must rise up to responsibility. It means praying early enough from the days of your youth.</p>
+      <p>It is good to bear the yoke in the days of your youth. In the midst of peer-group pressure and influence, do your best to maintain well-mannered behaviour. Differentiate yourself from failure and compromise caused by peer influence.</p>
+      <p>The decisions you make today determine your future. Today's decisions will write tomorrow's story. Bear your yoke. Build convictions on the Word of God. There are no two names for wrong. Tie your belt early enough.</p>
+      <p>God will not put a yoke or burden that is too heavy for you to carry. Today may not be good, but there is a future tomorrow. Remember whose child you are in the Lord.</p>
+      <p>Build conviction early. Cast out negativity. Do not see yourself only as others see you. Let nobody deceive you: there are no easy ways out. God said you will go through the fire, the waters and the valley of the shadow of death, and He will be with you. Therefore, there is no easy way out.</p>
+      <h4>2. Build Discipline</h4>
+      <p>You can pray for twelve hours, but without discipline your prayer amounts to nothing. Always build discipline around you in order to achieve your goals. Addictions can be overcome as you build a disciplined support system around your life.</p>
+      <p>Secrecy can strengthen harmful habits. Build discipline and seek trustworthy support so you can break unhealthy patterns. There is no essence of fire without discipline. You must build discipline.</p>
+      <h4>3. Learn Early in Life</h4>
+      <p>One of the things you must learn is a skill, because a time will come when you will wish you had learnt one. If you want God to bless you, learn a skill, because He blesses the works of your hands.</p>
+      <p>Learn principles that hold life together. Learn the principles of sight. Learn how to manage personal and friendly relationships. Bear your yoke early, because responsibilities will come and you must answer to them. What money cannot give you, relationships may give to you.</p>
+      <h4>Take Time to Reflect</h4>
+      <ul><li>Have a moment to think.</li><li>Have a moment to strategise.</li><li>Have a moment to analyse.</li><li>Have a moment to put things together.</li><li>Have a moment with God.</li></ul>
+      <p>Store valuable things in your life. Analyse events in your mind. Journey with God in your mind and then pray.</p>
+      <h3>Prayer Session</h3><p class="speaker">MR TOBA</p>
+      <h3>Closing Prayer</h3><p class="speaker">APOSTLE JOEL</p>
     </div>
+  </details>
 
-
-    <div
-        class="directory-info"
-        id="directoryCount">
-
-        0 approved listings
-
+  <details class="session">
+    <summary>Session Two — Unlimited Destiny</summary>
+    <div class="session-body">
+      <h3>Opening Prayer and Charge</h3><p class="speaker">MR ZACH</p>
+      <h3>Part One — Unlimited Destiny</h3>
+      <div class="scripture"><strong>Ephesians 3:20 (KJV)</strong><br>Now unto him that is able to do exceeding abundantly above all that we ask or think, according to the power that worketh in us.</div>
+      <div class="scripture"><strong>1 Samuel 16:11–13 (KJV)</strong><br>11 And Samuel said unto Jesse, Are here all thy children? And he said, There remaineth yet the youngest, and, behold, he keepeth the sheep. And Samuel said unto Jesse, Send and fetch him: for we will not sit down till he come hither.<br>12 And he sent, and brought him in. Now he was ruddy, and withal of a beautiful countenance, and goodly to look to. And the LORD said, Arise, anoint him: for this is he.<br>13 Then Samuel took the horn of oil, and anointed him in the midst of his brethren: and the Spirit of the LORD came upon David from that day forward. So Samuel rose up, and went to Ramah.</div>
+      <p>You are more than what people say. Do not look at yourself only the way ordinary people see you.</p>
+      <p>I have an unlimited identity. Your identity is unlimited. Do not let fear create limitations in your life or make you overlook possibilities.</p>
+      <p>Aside from having an unlimited identity, you also have an unlimited capacity.</p>
     </div>
+  </details>
 
-
-    <div id="directoryResults">
-
-        <div class="directory-info">
-
-            <h3>
-                📋 Student Connect Directory
-            </h3>
-
-            <p>
-                No approved business listings have been
-                published yet.
-            </p>
-
-            <p>
-                Genuine businesses, professionals and
-                organizations can submit their information
-                below for review.
-            </p>
-
-        </div>
-
+  <details class="session">
+    <summary>Session Three — Unlimited Power and Sin</summary>
+    <div class="session-body">
+      <h3>Opening Prayer</h3><p class="speaker">BRO. LUCKY</p>
+      <h3>Praise and Worship</h3><p class="speaker">SIS. PREVAIL AND BRO. TESTIMONY</p>
+      <h3>Charge</h3><p class="speaker">BRO. VICTOR</p>
+      <div class="scripture"><strong>Acts 1:8 (KJV)</strong><br>But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth.</div>
+      <div class="scripture"><strong>Acts 6:10 (KJV)</strong><br>And they were not able to resist the wisdom and the spirit by which he spake.</div>
+      <div class="scripture"><strong>Exodus 33:15 (KJV)</strong><br>And he said unto him, If thy presence go not with me, carry us not up hence.</div>
+      <p>You need unlimited power to function in the world. Build a consistent life with God. Choose a life rooted in God's presence and do not try to serve two masters.</p>
+      <p>If you want to become great in life, build yourself spiritually. If you desire power, pay the price through devotion, prayer, obedience and growth.</p>
+      <p>Life is not all about skills and talent. Spiritual support matters. You need the backing of the Spirit to excel in life. Some things may seem impossible, but with God they are possible.</p>
+      <p>You need unlimited power in the presence of God, because God is ultimate. Consistent prayer is important. Knowledge is also part of power, because without knowledge you cannot use power wisely.</p>
+      <p>Be sensitive. Guard yourself. Life brings real challenges, and you need spiritual strength to face them.</p>
+      <h3>Part One — Sin</h3><p class="speaker">APOSTLE JOEL</p>
+      <div class="scripture"><strong>Romans 6:1 (KJV)</strong><br>What shall we say then? Shall we continue in sin, that grace may abound?</div>
+      <div class="scripture"><strong>Titus 2:11–12 (KJV)</strong><br>For the grace of God that bringeth salvation hath appeared to all men, Teaching us that, denying ungodliness and worldly lusts, we should live soberly, righteously, and godly, in this present world;</div>
+      <div class="scripture"><strong>Genesis 39:1–23</strong><br>The account of Joseph in Egypt: the Lord was with Joseph and prospered him. When tempted by his master's wife, Joseph refused to do what was wrong, saying he could not commit such wickedness and sin against God. Though he was falsely accused and imprisoned, the Lord remained with him and showed him mercy.</div>
+      <p><strong>Sin:</strong> Sin can be defined as a spirit of rebellion that has the capacity to manipulate in order to gain control and change the true reality of a person.</p>
+      <p><strong>Grace:</strong> Grace is the Spirit of liberty that has the capacity to bring a person into their true existence in Christ.</p>
+      <p>If you must be a disciple of Christ, you need grace to deny yourself. Your ability to resist sin is grace. Grace is not just unmerited favour; it teaches us how to deny ungodliness.</p>
+      <p>A spiritual person is not known only by speaking in tongues, prayer and fasting. Spiritual maturity is also shown through decisions made in the Spirit and through grace.</p>
+      <p>One nature of grace is self-control. Grace produces the works of righteousness.</p>
+      <h4>The Fruit of the Spirit</h4>
+      <p>These qualities reflect the character of someone who lives in Christ and walks in God's Spirit:</p>
+      <ol><li>Love — loving God and others genuinely.</li><li>Joy — lasting joy in God, regardless of circumstances.</li><li>Peace — inner peace through Christ.</li><li>Patience — remaining steadfast and enduring difficulties.</li><li>Kindness — showing compassion and goodness.</li><li>Faithfulness — remaining committed to God and His Word.</li><li>Self-control — having discipline over actions and desires.</li></ol>
+      <p class="small">Biblical clarification: Galatians 5:22–23 lists nine aspects of the fruit of the Spirit, not seven. The list above contains seven selected qualities.</p>
+      <h3>Prayer Session</h3><p class="speaker">APOSTLE JOEL</p>
     </div>
+  </details>
 
-
-
-    <!-- CATEGORIES -->
-
-    <h2 class="section-title">
-        📂 Browse Categories
-    </h2>
-
-    <p class="intro">
-        Choose a category to search for approved businesses
-        and services.
-    </p>
-
-
-    <div class="category-grid">
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Education & Tutoring')">
-            🎓 Education & Tutoring
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Technology & Computer')">
-            💻 Technology & Computer
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Phone Services')">
-            📱 Phone Services
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Food & Restaurants')">
-            🍴 Food & Restaurants
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Health & Medical')">
-            🏥 Health & Medical
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Beauty & Personal Care')">
-            💇 Beauty & Personal Care
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Property & Accommodation')">
-            🏠 Property & Accommodation
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Automotive')">
-            🚗 Automotive
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Shopping & Retail')">
-            🛍️ Shopping & Retail
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Construction')">
-            🏗️ Construction
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Professional Services')">
-            💼 Professional Services
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Transport & Logistics')">
-            🚚 Transport & Logistics
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Travel & Tourism')">
-            ✈️ Travel & Tourism
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Agriculture')">
-            🌾 Agriculture
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Entertainment')">
-            🎵 Entertainment
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Organizations & Nonprofits')">
-            🤝 Organizations & Nonprofits
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Finance & Insurance')">
-            💰 Finance & Insurance
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Marketing & Media')">
-            📢 Marketing & Media
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Security & Safety')">
-            🛡️ Security & Safety
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Wholesale & Suppliers')">
-            📦 Wholesale & Suppliers
-        </button>
-
-        <button
-            class="category-button"
-            onclick="chooseCategory('Online Services')">
-            🌐 Online Services
-        </button>
-
+  <details class="session">
+    <summary>Session Four — Unlimited</summary>
+    <div class="session-body">
+      <h3>Opening Prayer</h3><p class="speaker">PREVAIL</p>
+      <h3>Charge</h3><p class="speaker">MR ZACH</p>
+      <h3>Part One</h3><p class="speaker">PASTOR DENNIS</p>
+      <div class="scripture"><strong>Ephesians 3:20 (KJV)</strong><br>Now unto him that is able to do exceeding abundantly above all that we ask or think, according to the power that worketh in us.</div>
+      <div class="scripture"><strong>2 Samuel 3:6 (KJV)</strong><br>And it came to pass, while there was war between the house of Saul and the house of David, that Abner made himself strong for the house of Saul.</div>
+      <div class="scripture"><strong>John 1:16 (KJV)</strong><br>And of his fulness have all we received, and grace for grace.</div>
+      <div class="scripture"><strong>Ephesians 4:7 (KJV)</strong><br>But unto every one of us is given grace according to the measure of the gift of Christ.</div>
+      <p>The destiny God has given you is not small. God has entrusted so much in you, and the earlier you discover it, the better you can channel your destiny in the right direction.</p>
+      <p>God gave you so much to become great and to be a light to your family and generation. Therefore, do not limit yourself. You are unlimited; that is what God has made you to be from the beginning.</p>
+      <p>One of the greatest enemies of a person can be their own choices, so learn to take responsibility. Anywhere there is darkness, light is appreciated. Whatever you can see now, there is more to it. Unlimited means no boundaries, so do not put a full stop to your destiny.</p>
+      <p>Christ is the source of true success and the foundation of an unlimited identity. Through Christ, you can grow and become better.</p>
+      <p>Though you are unlimited, challenges may come your way. Do not allow anything to extinguish the light you carry. The journey to fulfilling destiny requires faith, perseverance and spiritual maturity.</p>
     </div>
+  </details>
 
-
-
-    <!-- SERVICES -->
-
-    <h2 class="section-title">
-        🔎 Services & Categories
-    </h2>
-
-
-    <div class="service-grid">
-
-
-        <div class="service-box">
-
-            <h3>
-                🎓 Education & Tutoring
-            </h3>
-
-            <p>
-                Tutors, teachers, educational services,
-                academic support and learning opportunities.
-            </p>
-
-            <button
-                class="button"
-                onclick="chooseCategory('Education & Tutoring')">
-
-                Find a Service
-
-            </button>
-
-        </div>
-
-
-        <div class="service-box">
-
-            <h3>
-                📱 Phone Services
-            </h3>
-
-            <p>
-                Phone repairs, accessories, software services
-                and other mobile-related services.
-            </p>
-
-            <button
-                class="button"
-                onclick="chooseCategory('Phone Services')">
-
-                Find a Provider
-
-            </button>
-
-        </div>
-
-
-        <div class="service-box">
-
-            <h3>
-                💻 Technology & Computer
-            </h3>
-
-            <p>
-                Computer services, laptop repairs, software,
-                websites and technology solutions.
-            </p>
-
-            <button
-                class="button"
-                onclick="chooseCategory('Technology & Computer')">
-
-                Find Technology Help
-
-            </button>
-
-        </div>
-
-
-        <div class="service-box">
-
-            <h3>
-                🖨️ Professional Services
-            </h3>
-
-            <p>
-                Printing, typing, design, marketing,
-                business support and professional services.
-            </p>
-
-            <button
-                class="button"
-                onclick="chooseCategory('Professional Services')">
-
-                Find a Service
-
-            </button>
-
-        </div>
-
-
-        <div class="service-box">
-
-            <h3>
-                🏠 Property & Accommodation
-            </h3>
-
-            <p>
-                Accommodation, property information and
-                housing-related services.
-            </p>
-
-            <button
-                class="button"
-                onclick="chooseCategory('Property & Accommodation')">
-
-                Find Property Services
-
-            </button>
-
-        </div>
-
-
-        <div class="service-box">
-
-            <h3>
-                🛍️ Products & Businesses
-            </h3>
-
-            <p>
-                Businesses and individuals can promote
-                products, brands and services.
-            </p>
-
-            <button
-                class="button"
-                onclick="chooseCategory('Shopping & Retail')">
-
-                Discover Businesses
-
-            </button>
-
-        </div>
-
-
+  <details class="session">
+    <summary>Session Five — Unlimited God</summary>
+    <div class="session-body">
+      <h3>Speaker</h3><p class="speaker">MUMMY Z³ (MRS ZACH)</p>
+      <h3>Opening Prayer</h3><p class="speaker">MRS ZACH</p>
+      <h3>Charge</h3><p>Appreciation</p>
+      <h3>Part One — Unlimited God</h3>
+      <div class="scripture"><strong>Ephesians 3:20 (KJV)</strong><br>Now unto him that is able to do exceeding abundantly above all that we ask or think, according to the power that worketh in us.</div>
+      <div class="scripture"><strong>Jeremiah 32:27 (KJV)</strong><br>Behold, I am the LORD, the God of all flesh: is there any thing too hard for me?</div>
+      <div class="scripture"><strong>Philippians 4:13 (KJV)</strong><br>I can do all things through Christ which strengtheneth me.</div>
+      <p>Ask yourself:</p><ul><li>Can I ever achieve my dreams?</li><li>Can God use me?</li><li>Can I ever succeed?</li><li>Can I ever be unlimited?</li></ul>
+      <p>All these should be answered with yes because we serve an unlimited God. His grace for us is unlimited. Your family background and age do not determine whether God can use you. God can use you to make a difference and help others.</p>
+      <p>Unlimited does not mean we are greater or bigger than God. It means we can make a difference. Do not be deceived by the words of the world: through God, your life can make an impact.</p>
+      <h4>Things That Can Limit Us</h4>
+      <ol><li><strong>Fear.</strong> <span class="note">2 Timothy 1:7 (KJV): For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.</span></li><li><strong>Bad company.</strong> The friends you choose can influence your future. Choose people who encourage what is good.</li><li><strong>Talking down on yourself.</strong> Use truthful, encouraging words and do not define yourself by negative opinions.</li><li><strong>Sin.</strong> Sin can damage our relationship with God.</li><li><strong>Laziness.</strong> <span class="note">Proverbs 12:27 and Proverbs 13:4 teach the value of diligence.</span></li></ol>
+      <h4>How Can We Become Unlimited?</h4>
+      <ol><li>Choose godly friends.</li><li>Make wise and positive decisions.</li><li>Be hardworking and flee from laziness.</li><li>Meditate on the Word of God.</li></ol>
     </div>
+  </details>
 
-
-
-    <!-- LISTING OPTIONS -->
-
-    <h2 class="section-title">
-        📋 List Your Business or Service
-    </h2>
-
-
-    <p class="intro">
-
-        Are you a student, individual, business owner,
-        company, organization or service provider?
-
-        Submit your genuine business or service to
-        Student Connect.
-
-    </p>
-
-
-    <div class="card">
-
-        <h3>
-            🆓 Basic Listing
-        </h3>
-
-        <p class="price">
-            FREE
-        </p>
-
-        <p>
-            Submit your business, organization, product,
-            skill or service for consideration.
-        </p>
-
-        <p class="small-text">
-            Your information will be reviewed before
-            publication.
-        </p>
-
-        <a
-            href="#list-service"
-            class="button blue-button">
-
-            Create Free Listing
-
-        </a>
-
+  <details class="session">
+    <summary>Session Six — Peer Pressure</summary>
+    <div class="session-body">
+      <h3>Speaker</h3><p class="speaker">APOSTLE ABEL</p>
+      <h3>Texts</h3>
+      <div class="scripture"><strong>Romans 12:2 (KJV)</strong><br>And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.</div>
+      <div class="scripture"><strong>1 Corinthians 15:33 (KJV)</strong><br>Be not deceived: evil communications corrupt good manners.</div>
+      <div class="scripture"><strong>2 Timothy 2:22 (KJV)</strong><br>Flee also youthful lusts: but follow righteousness, faith, charity, peace, with them that call on the Lord out of a pure heart.</div>
+      <p>Peer is something of equal identity. Pressure is like a force on you to do what you do not want. Dressing, speech and social-media lifestyle are things that can influence our decisions.</p>
+      <h4>Two Types of Pressure</h4><ul><li>Positive pressure.</li><li>Negative pressure.</li></ul>
+      <p>Not everyone who influences you has your best interest at heart. Having feelings for someone is not a sin, but the way you respond to those feelings matters.</p>
+      <p>Every good thing you want to become starts from your mind. Develop yourself and make the kind of friends who support your journey. Always learn to say no without feeling guilty. Do not allow anyone to pressure you into physical intimacy; your boundaries deserve respect.</p>
+      <h4>Principles That Will Keep You in This Generation</h4>
+      <ol><li><strong>Know who you are.</strong> <span class="note">1 Peter 2:9 (KJV): But ye are a chosen generation, a royal priesthood, an holy nation, a peculiar people; that ye should shew forth the praises of him who hath called you out of darkness into his marvellous light.</span></li><li>Establish your identity.</li></ol>
     </div>
+  </details>
 
-
-
-    <div class="card featured">
-
-        <h3>
-            ⭐ Featured Listing
-        </h3>
-
-        <p class="price">
-            ₦5,000
-        </p>
-
-        <p>
-            Have your approved business or service
-            highlighted for greater visibility.
-        </p>
-
-        <a
-            href="https://wa.me/2349132756617?text=Hello%20Student%20Connect%2C%20I%20want%20a%20Featured%20Listing%20for%20%E2%82%A65%2C000."
-            class="button gold-button">
-
-            Get Featured — ₦5,000
-
-        </a>
-
+  <details class="session">
+    <summary>Session Seven — How to Seek God</summary>
+    <div class="session-body">
+      <h3>Speaker</h3><p class="speaker">APOSTLE PRAYER</p>
+      <h3>Opening Prayer</h3><p class="speaker">MR ZACH</p>
+      <h3>Theme — Unlimited</h3>
+      <div class="scripture"><strong>Obadiah 1:17 (KJV)</strong><br>But upon mount Zion shall be deliverance, and there shall be holiness; and the house of Jacob shall possess their possessions.</div>
+      <div class="scripture"><strong>Psalm 121:1–3 (KJV)</strong><br>I will lift up mine eyes unto the hills, from whence cometh my help. My help cometh from the LORD, which made heaven and earth. He will not suffer thy foot to be moved: he that keepeth thee will not slumber.</div>
+      <div class="scripture"><strong>Psalm 34:4–6 (KJV)</strong><br>I sought the LORD, and he heard me, and delivered me from all my fears. They looked unto him, and were lightened: and their faces were not ashamed. This poor man cried, and the LORD heard him, and saved him out of all his troubles.</div>
+      <div class="scripture"><strong>Hebrews 12:2 (KJV)</strong><br>Looking unto Jesus the author and finisher of our faith; who for the joy that was set before him endured the cross, despising the shame, and is set down at the right hand of the throne of God.</div>
+      <div class="scripture"><strong>Matthew 6:9–10 (KJV)</strong><br>After this manner therefore pray ye: Our Father which art in heaven, Hallowed be thy name. Thy kingdom come. Thy will be done in earth, as it is in heaven.</div>
+      <div class="scripture"><strong>2 Chronicles 26:5 (KJV)</strong><br>And he sought God in the days of Zechariah, who had understanding in the visions of God: and as long as he sought the LORD, God made him to prosper.</div>
+      <h4>The Law of Expectations</h4>
+      <p>If you pray for something, what helps your expectation become reality is the diligence you put into the work. Prayer and responsible action should go together.</p>
     </div>
-
-
-
-    <!-- ADVERTISING -->
-
-    <h2 class="section-title">
-        🏢 Business & Company Advertising
-    </h2>
-
-
-    <div class="card">
-
-        <h3>
-            📢 Company & Product Advertising
-        </h3>
-
-        <p class="price">
-            $100
-        </p>
-
-        <p>
-            Promote your company, product, brand or
-            service through Student Connect.
-        </p>
-
-        <p class="small-text">
-            Suitable for businesses, companies
-            and organizations.
-        </p>
-
-        <a
-            href="https://wa.me/2349132756617?text=Hello%20Student%20Connect%2C%20I%20want%20to%20advertise%20my%20company%20or%20product%20for%20%24100."
-            class="button">
-
-            Advertise My Business
-
-        </a>
-
-    </div>
-
-
-
-    <!-- ORGANIZATIONS -->
-
-    <h2 class="section-title">
-        🌐 Organizations & Professionals
-    </h2>
-
-
-    <div class="card">
-
-        <h3>
-            🤝 Promote Your Organization
-        </h3>
-
-        <p>
-            Organizations, groups, professionals and service
-            providers can use Student Connect to introduce
-            their work and connect with interested people.
-        </p>
-
-        <a
-            href="https://wa.me/2349132756617?text=Hello%20Student%20Connect%2C%20I%20want%20to%20list%20my%20organization%20or%20professional%20service."
-            class="button blue-button">
-
-            Promote My Organization
-
-        </a>
-
-    </div>
-
-
-
-    <!-- FACEBOOK -->
-
-    <div class="card">
-
-        <h3>
-            📱 Facebook Page Creation
-        </h3>
-
-        <p>
-            Need a Facebook Page for your business,
-            organization, brand or personal project?
-        </p>
-
-        <p>
-            We can help create and set up your page.
-        </p>
-
-        <a
-            href="https://wa.me/2349132756617?text=Hello%20Student%20Connect%2C%20I%20need%20help%20creating%20a%20Facebook%20Page."
-            class="button blue-button">
-
-            Create My Facebook Page
-
-        </a>
-
-    </div>
-
-
-
-    <!-- LISTING FORM -->
-
-    <h2
-        class="section-title"
-        id="list-service">
-
-        📝 Submit Your Business to the Directory
-
-    </h2>
-
-
-    <div class="card">
-
-        <p>
-            Provide accurate information about your
-            business, organization, product, skill or service.
-            <strong>Basic listing is FREE.</strong>
-        </p>
-
-        <p class="small-text">
-            Your submission will be sent directly to
-            Student Connect on WhatsApp for review.
-            Only genuine approved listings will be
-            published in the directory.
-        </p>
-
-
-        <form onsubmit="submitListing(event)">
-
-
-            <label>
-                Your Name
-            </label>
-
-            <input
-                id="ownerName"
-                type="text"
-                placeholder="Your full name"
-                required>
-
-
-            <label>
-                Business / Organization / Service Name
-            </label>
-
-            <input
-                id="businessName"
-                type="text"
-                placeholder="Business or service name"
-                required>
-
-
-            <label>
-                Business Category
-            </label>
-
-            <select
-                id="businessCategory"
-                required>
-
-                <option value="">
-                    Select a category
-                </option>
-
-                <option>
-                    Education & Tutoring
-                </option>
-
-                <option>
-                    Technology & Computer
-                </option>
-
-                <option>
-                    Phone Services
-                </option>
-
-                <option>
-                    Food & Restaurants
-                </option>
-
-                <option>
-                    Health & Medical
-                </option>
-
-                <option>
-                    Beauty & Personal Care
-                </option>
-
-                <option>
-                    Property & Accommodation
-                </option>
-
-                <option>
-                    Automotive
-                </option>
-
-                <option>
-                    Shopping & Retail
-                </option>
-
-                <option>
-                    Construction
-                </option>
-
-                <option>
-                    Professional Services
-                </option>
-
-                <option>
-                    Transport & Logistics
-                </option>
-
-                <option>
-                    Travel & Tourism
-                </option>
-
-                <option>
-                    Agriculture
-                </option>
-
-                <option>
-                    Entertainment
-                </option>
-
-                <option>
-                    Organizations & Nonprofits
-                </option>
-
-                <option>
-                    Finance & Insurance
-                </option>
-
-                <option>
-                    Marketing & Media
-                </option>
-
-                <option>
-                    Security & Safety
-                </option>
-
-                <option>
-                    Wholesale & Suppliers
-                </option>
-
-                <option>
-                    Online Services
-                </option>
-
-                <option>
-                    Other
-                </option>
-
-            </select>
-
-
-            <label>
-                WhatsApp / Contact Number
-            </label>
-
-            <input
-                id="businessPhone"
-                type="tel"
-                placeholder="Business contact number"
-                required>
-
-
-            <label>
-                Country
-            </label>
-
-            <input
-                id="businessCountry"
-                type="text"
-                placeholder="Example: Nigeria"
-                required>
-
-
-            <label>
-                State / Region
-            </label>
-
-            <input
-                id="businessState"
-                type="text"
-                placeholder="Example: FCT"
-                required>
-
-
-            <label>
-                City / Location
-            </label>
-
-            <input
-                id="businessCity"
-                type="text"
-                placeholder="Example: Abuja"
-                required>
-
-
-            <label>
-                Website or Social Media Page
-            </label>
-
-            <input
-                id="businessWebsite"
-                type="url"
-                placeholder="https://example.com (optional)">
-
-
-            <label>
-                Describe Your Business or Service
-            </label>
-
-            <textarea
-                id="businessDescription"
-                rows="5"
-                placeholder="Tell people what your business or service offers..."
-                required></textarea>
-
-
-            <button type="submit">
-                Submit Listing for Review
-            </button>
-
-        </form>
-
-    </div>
-
-
-
-    <!-- HOW IT WORKS -->
-
-    <h2 class="section-title">
-        ⚙️ How Student Connect Works
-    </h2>
-
-
-    <div class="service-grid">
-
-
-        <div class="service-box">
-
-            <div class="step-number">
-                1️⃣ Submit
-            </div>
-
-            <h3>
-                Submit Your Business
-            </h3>
-
-            <p>
-                A business, professional or organization
-                provides its genuine information.
-            </p>
-
-        </div>
-
-
-        <div class="service-box">
-
-            <div class="step-number">
-                2️⃣ Review
-            </div>
-
-            <h3>
-                Student Connect Reviews
-            </h3>
-
-            <p>
-                Submitted information is reviewed before
-                a listing is published.
-            </p>
-
-        </div>
-
-
-        <div class="service-box">
-
-            <div class="step-number">
-                3️⃣ Publish
-            </div>
-
-            <h3>
-                Approved Listing
-            </h3>
-
-            <p>
-                Approved genuine businesses can be added
-                to the public directory.
-            </p>
-
-        </div>
-
-
-        <div class="service-box">
-
-            <div class="step-number">
-                4️⃣ Discover
-            </div>
-
-            <h3>
-                People Find You
-            </h3>
-
-            <p>
-                Visitors can search the directory by
-                business, category or location.
-            </p>
-
-        </div>
-
-
-    </div>
-
-
-
-    <!-- CONTACT -->
-
-    <h2 class="section-title">
-        📞 Contact Student Connect
-    </h2>
-
-
-    <div class="card">
-
-        <p>
-            Have a question, want to advertise,
-            list a business or promote an organization?
-        </p>
-
-        <a
-            href="https://wa.me/2349132756617?text=Hello%20Student%20Connect%2C%20I%20want%20to%20make%20an%20inquiry."
-            class="button">
-
-            Contact Us on WhatsApp
-
-        </a>
-
-    </div>
-
-
-</div>
-
-
-
-<!-- FOOTER -->
-
-<footer>
-
-    <h3>
-        🌍 Student Connect
-    </h3>
-
-    <p>
-        Connecting people, businesses, organizations
-        and services worldwide.
-    </p>
-
-    <p>
-        © 2026 Student Connect
-    </p>
-
+  </details>
+
+  <div style="text-align:center;margin-top:28px">
+    <button class="btn" onclick="window.print()">PRINT / SAVE CONFERENCE NOTES</button>
+  </div>
+</main>
+
+<footer class="footer">
+  <strong>TLIC — TEENS LIFE INTERFACE CLUB</strong>
+  <p>Building lives. Shaping destinies. Raising a generation for God.</p>
+  <p class="small" style="color:#c3ccda">© 2026 Teens Life Interface Club. All rights reserved.</p>
 </footer>
-
-
-
-<script>
-
-
-/*
-    REAL DIRECTORY
-
-    This starts empty intentionally.
-
-    No fake or demo businesses are included.
-*/
-
-var approvedListings = [];
-
-
-
-/* DISPLAY APPROVED LISTINGS */
-
-function displayListings(listings) {
-
-    var results =
-        document.getElementById("directoryResults");
-
-    var count =
-        document.getElementById("directoryCount");
-
-
-    count.innerHTML =
-        listings.length +
-        (
-            listings.length === 1
-            ? " approved listing"
-            : " approved listings"
-        );
-
-
-    if (listings.length === 0) {
-
-        results.innerHTML =
-            '<div class="directory-info">' +
-
-            '<h3>📋 No matching approved listings</h3>' +
-
-            '<p>' +
-            'There are currently no approved businesses ' +
-            'matching your search.' +
-            '</p>' +
-
-            '<p>' +
-            'Know a genuine business that should be here? ' +
-            'Ask them to submit their listing below.' +
-            '</p>' +
-
-            '</div>';
-
-        return;
-    }
-
-
-    var html =
-        '<div class="listing-grid">';
-
-
-    for (
-        var i = 0;
-        i < listings.length;
-        i++
-    ) {
-
-        var business =
-            listings[i];
-
-
-        html +=
-            '<div class="business-card ' +
-            (
-                business.featured
-                ? 'featured-business'
-                : ''
-            ) +
-            '">';
-
-
-        if (business.featured) {
-
-            html +=
-                '<div class="featured-label">' +
-                '⭐ FEATURED' +
-                '</div>';
-
-        }
-
-
-        html +=
-            '<h3>' +
-            escapeText(business.name) +
-            '</h3>';
-
-
-        html +=
-            '<div class="business-category">' +
-            escapeText(business.category) +
-            '</div>';
-
-
-        html +=
-            '<p class="business-location">' +
-            '📍 ' +
-            escapeText(business.city) +
-            ', ' +
-            escapeText(business.state) +
-            ', ' +
-            escapeText(business.country) +
-            '</p>';
-
-
-        html +=
-            '<p class="business-description">' +
-            escapeText(business.description) +
-            '</p>';
-
-
-        if (business.phone) {
-
-            html +=
-                '<p>📞 ' +
-                '<a href="https://wa.me/' +
-                cleanPhone(business.phone) +
-                '">' +
-                'Contact Business' +
-                '</a>' +
-                '</p>';
-
-        }
-
-
-        if (business.website) {
-
-            html +=
-                '<p>🌐 ' +
-                '<a href="' +
-                escapeAttribute(business.website) +
-                '">' +
-                'Visit Website' +
-                '</a>' +
-                '</p>';
-
-        }
-
-
-        html +=
-            '</div>';
-
-    }
-
-
-    html +=
-        '</div>';
-
-
-    results.innerHTML =
-        html;
-
-}
-
-
-
-/* SEARCH DIRECTORY */
-
-function searchDirectory() {
-
-    var name =
-        document
-        .getElementById("searchName")
-        .value
-        .toLowerCase()
-        .trim();
-
-
-    var category =
-        document
-        .getElementById("searchCategory")
-        .value
-        .toLowerCase()
-        .trim();
-
-
-    var country =
-        document
-        .getElementById("searchCountry")
-        .value
-        .toLowerCase()
-        .trim();
-
-
-    var location =
-        document
-        .getElementById("searchLocation")
-        .value
-        .toLowerCase()
-        .trim();
-
-
-    var filtered = [];
-
-
-    for (
-        var i = 0;
-        i < approvedListings.length;
-        i++
-    ) {
-
-        var business =
-            approvedListings[i];
-
-
-        var businessName =
-            String(business.name).toLowerCase();
-
-
-        var businessCategory =
-            String(business.category).toLowerCase();
-
-
-        var businessCountry =
-            String(business.country).toLowerCase();
-
-
-        var businessLocation =
-            (
-                String(business.city) +
-                " " +
-                String(business.state)
-            ).toLowerCase();
-
-
-        var nameMatch =
-            name === "" ||
-            businessName.indexOf(name) !== -1;
-
-
-        var categoryMatch =
-            category === "" ||
-            businessCategory === category;
-
-
-        var countryMatch =
-            country === "" ||
-            businessCountry.indexOf(country) !== -1;
-
-
-        var locationMatch =
-            location === "" ||
-            businessLocation.indexOf(location) !== -1;
-
-
-        if (
-            nameMatch &&
-            categoryMatch &&
-            countryMatch &&
-            locationMatch
-        ) {
-
-            filtered.push(business);
-
-        }
-
-    }
-
-
-    displayListings(filtered);
-
-}
-
-
-
-/* CATEGORY SEARCH */
-
-function chooseCategory(category) {
-
-    document
-        .getElementById("searchCategory")
-        .value = category;
-
-
-    searchDirectory();
-
-
-    document
-        .getElementById("directory")
-        .scrollIntoView({
-            behavior: "smooth"
-        });
-
-}
-
-
-
-/* SUBMIT LISTING */
-
-function submitListing(event) {
-
-    event.preventDefault();
-
-
-    var ownerName =
-        document.getElementById("ownerName").value;
-
-    var businessName =
-        document.getElementById("businessName").value;
-
-    var category =
-        document.getElementById("businessCategory").value;
-
-    var phone =
-        document.getElementById("businessPhone").value;
-
-    var country =
-        document.getElementById("businessCountry").value;
-
-    var state =
-        document.getElementById("businessState").value;
-
-    var city =
-        document.getElementById("businessCity").value;
-
-    var website =
-        document.getElementById("businessWebsite").value;
-
-    var description =
-        document.getElementById("businessDescription").value;
-
-
-    var message =
-        "NEW STUDENT CONNECT DIRECTORY LISTING" +
-        "\n\n" +
-
-        "Owner/Contact Name: " +
-        ownerName +
-        "\n\n" +
-
-        "Business/Organization/Service: " +
-        businessName +
-        "\n\n" +
-
-        "Category: " +
-        category +
-        "\n\n" +
-
-        "Business Contact: " +
-        phone +
-        "\n\n" +
-
-        "Country: " +
-        country +
-        "\n\n" +
-
-        "State/Region: " +
-        state +
-        "\n\n" +
-
-        "City/Location: " +
-        city +
-        "\n\n" +
-
-        "Website/Social Media: " +
-        (
-            website
-            ? website
-            : "Not provided"
-        ) +
-        "\n\n" +
-
-        "Description: " +
-        description +
-        "\n\n" +
-
-        "Please review this listing before publication.";
-
-
-    var whatsappURL =
-        "https://wa.me/2349132756617?text=" +
-        encodeURIComponent(message);
-
-
-    /*
-        DIRECT REDIRECT TO WHATSAPP
-        This is more reliable than window.open()
-        inside mobile browser/app previews.
-    */
-
-    window.location.href =
-        whatsappURL;
-
-}
-
-
-
-/* SECURITY */
-
-function escapeText(text) {
-
-    return String(text || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-
-}
-
-
-function escapeAttribute(text) {
-
-    return String(text || "")
-        .replace(/&/g, "&amp;")
-        .replace(/"/g, "&quot;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-
-}
-
-
-function cleanPhone(phone) {
-
-    return String(phone || "")
-        .replace(/\D/g, "");
-
-}
-
-
-/* START DIRECTORY */
-
-displayListings(approvedListings);
-
-</script>
-
-
 </body>
-
 </html>
